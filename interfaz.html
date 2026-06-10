@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Optimización de Procesos Sustentables - ITSA</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header-panel {
+            background: linear-gradient(135deg, #1f2937, #111827);
+            border: 1px solid #30363d;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-panel h1 {
+            margin: 0;
+            color: #58a6ff;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .header-panel p {
+            margin: 5px 0 0 0;
+            color: #8b949e;
+            font-size: 1rem;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 6px;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .meta-grid span {
+            color: #58a6ff;
+            font-weight: bold;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .span-2 {
+                grid-column: span 2;
+            }
+        }
+
+        .card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: #58a6ff;
+            border-bottom: 1px solid #30363d;
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .section-badge {
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .badge-input {
+            background-color: #21262d;
+            border: 1px solid #30363d;
+        }
+
+        .badge-cap3 {
+            background-color: #b45309;
+        }
+
+        .badge-cap4 {
+            background-color: #047857;
+        }
+
+        .badge-cap5 {
+            background-color: #6d28d9;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            color: #8b949e;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            color: #fff;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            border-color: #58a6ff;
+            outline: none;
+        }
+
+        .btn-calc {
+            background-color: #238636;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .btn-calc:hover {
+            background-color: #2ea043;
+        }
+
+        .metric-box {
+            background-color: #0d1117;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #30363d;
+            margin-bottom: 15px;
+        }
+
+        .metric-val {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #58a6ff;
+        }
+
+        .metric-lbl {
+            font-size: 0.75rem;
+            color: #8b949e;
+            text-transform: uppercase;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.85rem;
+        }
+
+        th,
+        td {
+            border: 1px solid #30363d;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #21262d;
+            color: #58a6ff;
+        }
+
+        .highlight-td {
+            font-weight: bold;
+            color: #2ea043;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header-panel">
+            <h1>SISTEMA DE OPTIMIZACIÓN DE PROCESOS</h1>
+            <p>Modelado de Sistemas de Eventos Discretos Basado en Métodos de Ingeniería</p>
+            <div class="meta-grid">
+                <div>📌 <span>Proyecto:</span> Ingeniería de Procesos Administrativos Sustentables</div>
+                <div>📋 <span>Marco Regulatorio:</span> NOM-052-SEMARNAT-2005 / Modelo GIRSU (ZOEM)</div>
+            </div>
+        </div>
+
+        <div class="grid-layout">
+
+            <div class="card">
+                <h2>Variables de Entrada <span class="section-badge badge-input">Variables</span></h2>
+                <form action="/optimizar" method="POST">
+                    <h3 style="font-size:0.9rem; color:#8b949e; margin-bottom:10px;">⏱️ Parámetros Capítulo 3 (Estudio
+                        de Tiempos)</h3>
+                    <div class="form-group">
+                        <label>Tiempo Observado de Operación Promedio (min):</label>
+                        <input type="number" step="0.01" name="tiempo_observado"
+                            value="{{ tiempo_observado if calculado else 4.50 }}">
+                    </div>
+                    <div class="form-group">
+                        <label>Calificación de Desempeño del Operador (Factor Ritmo):</label>
+                        <input type="number" step="0.01" name="calificacion_desempeno"
+                            value="{{ calificacion_desempeno if calculado else 1.10 }}">
+                    </div>
+                    <div class="form-group">
+                        <label>Factor de Tolerancias Asignadas (Fatiga/Retrasos):</label>
+                        <input type="number" step="0.01" name="factor_tolerancia"
+                            value="{{ factor_tolerancia if calculado else 0.15 }}">
+                    </div>
+
+                    <h3 style="font-size:0.9rem; color:#8b949e; margin-top:20px; margin-bottom:10px;">⚙️ Parámetros
+                        Capítulo 4 (Diseño del Proceso y Resiliencia)</h3>
+                    <div class="form-group">
+                        <label>Demanda Requerida por Turno (kg de residuo a procesar):</label>
+                        <input type="number" name="demanda_turno" value="{{ demanda_turno if calculado else 120 }}">
+                    </div>
+                    <div class="form-group">
+                        <label>Factor de Disponibilidad de Equipo (Ej. 0.90 para 90%):</label>
+                        <input type="number" step="0.01" name="disponibilidad"
+                            value="{{ factor_disponibilidad if calculado else 0.90 }}">
+                    </div>
+                    <div class="form-group">
+                        <label>Tiempo Promedio de Reparación (min):</label>
+                        <input type="number" step="0.1" name="tiempo_reparacion"
+                            value="{{ tiempo_reparacion if calculado else 30.0 }}">
+                    </div>
+                    <button type="submit" class="btn-calc">⚡ Procesar y Calcular Fases del Proyecto</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Fase 1: Estudio de Tiempos <span class="section-badge badge-cap3">Capítulo 3</span></h2>
+                {% if calculado %}
+                <div class="metric-box">
+                    <div class="metric-val">{{ tiempo_estandar }} min</div>
+                    <div class="metric-lbl">Tiempo Estándar Resultante</div>
+                </div>
+                <h4 style="margin: 10px 0 5px 0; font-size: 0.9rem; color: #b45309;">📋 Registro de Ciclos Simulados
+                    (Muestreo)</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ciclo</th>
+                            <th>T. Observado</th>
+                            <th>T. Normal</th>
+                            <th>T. Estándar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in tabla_productividad %}
+                        <tr>
+                            <td>{{ c.ciclo }}</td>
+                            <td>{{ c.tiempo_obs }} min</td>
+                            <td>{{ c.tiempo_normal }} min</td>
+                            <td>{{ c.tiempo_estandar }} min</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p style="color:#8b949e; text-align:center; margin-top:40px;">Presione calcular para proyectar la
+                    medición de tiempos.</p>
+                {% endif %}
+            </div>
+
+            <div class="card span-2">
+                <h2>Fase 2: Diseño del Proceso y Balanceo de Estaciones <span class="section-badge badge-cap4">Capítulo
+                        4</span></h2>
+                {% if calculado %}
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div class="metric-box" style="margin-bottom:0;">
+                        <div class="metric-val">{{ takt_time }} min/kg</div>
+                        <div class="metric-lbl">Takt Time (Ritmo de Planta)</div>
+                    </div>
+                    <div class="metric-box" style="margin-bottom:0;">
+                        <div class="metric-val">{{ eficiencia_linea }}%</div>
+                        <div class="metric-lbl">Eficiencia del Balanceo</div>
+                    </div>
+                </div>
+                <h4 style="margin: 10px 0 5px 0; font-size: 0.9rem; color: #047857;">🗺️ Hoja de Ruta y Fracción de
+                    Equipo Teórica</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Estación / Operación Secuencial</th>
+                            <th>Tiempo Estándar</th>
+                            <th>Fracción de Equipo</th>
+                            <th>Personal / Recursos Req.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for f in hoja_ruta %}
+                        <tr>
+                            <td style="text-align:left; padding-left:15px;">{{ f.estacion }}</td>
+                            <td>{{ f.tiempo_operacion }} min</td>
+                            <td>{{ f.fraccion_equipo }}</td>
+                            <td class="highlight-td">{{ f.operadores_req }} Servidor(es)</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div
+                    style="background-color: #1f242c; border: 1px solid #30363d; padding: 15px; border-radius: 6px; margin-top: 20px;">
+                    <h3
+                        style="color: #ff9f43; margin-top: 0; font-size: 1.1rem; border-bottom: 1px solid #30363d; padding-bottom: 5px;">
+                        Análisis de Resiliencia ante Fallas (GIRSU)</h3>
+
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 15px; font-size: 0.85rem;">
+                        <div>📌 <strong>Capacidad Real a Planificar:</strong> <span style="color: #58a6ff;">{{
+                                capacidad_ajustada }} kg</span></div>
+                        <div>📦 <strong>Buffer de Seguridad Requerido:</strong> <span style="color: #58a6ff;">{{
+                                buffer_seguridad }} kg</span></div>
+                        <div>📈 <strong>Índice de Resiliencia:</strong> <span style="color: #58a6ff;">{{
+                                indice_resiliencia }}</span></div>
+                    </div>
+
+                    {% if indice_resiliencia < 0.15 %} <div
+                        style="background-color: rgba(248, 81, 73, 0.1); border: 1px solid rgba(248, 81, 73, 0.4); padding: 12px; border-radius: 6px; color: #ff7b72; font-size: 0.85rem; line-height: 1.4; text-align: left;">
+                        <strong>⚠️ ALERTA DE VULNERABILIDAD:</strong> Margen de maniobra insuficiente ({{
+                        (indice_resiliencia * 100)|round(1) }}%). Ante una falla de maquinaria en el proceso de lavado o
+                        transformación, la línea se detendrá por completo. Se exige mantener un buffer en inventario de
+                        seguridad de al menos <strong>{{ buffer_seguridad }} kg</strong> para mitigar riesgos logísticos
+                        en la ZOEM.
+                </div>
+                {% else %}
+                <div
+                    style="background-color: rgba(56, 217, 150, 0.1); border: 1px solid rgba(56, 217, 150, 0.4); padding: 12px; border-radius: 6px; color: #56d364; font-size: 0.85rem; line-height: 1.4; text-align: left;">
+                    <strong>✅ OPERACIÓN ESTABLE:</strong> El sistema cuenta con un margen de holgura seguro del {{
+                    (indice_resiliencia * 100)|round(1) }}%. La planta es resiliente y puede absorber paros técnicos por
+                    mantenimiento correctivo menores sin comprometer el flujo del manejo de residuos.
+                </div>
+                {% endif %}
+            </div>
+
+            {% else %}
+            <p style="color:#8b949e; text-align:center;">Los cálculos de balanceo, capacidad de servidores y asignación
+                de personal se mostrarán al procesar los parámetros.</p>
+            {% endif %}
+        </div>
+
+        <div class="card span-2">
+            <h2>Fase 3: Técnicas de Análisis de Flujo (From-To Chart) <span class="section-badge badge-cap5">Capítulo
+                    5</span></h2>
+            {% if calculado %}
+            <p style="font-size: 0.85rem; color:#8b949e; margin-top:0;">Matriz cuantitativa de manejo de materiales
+                cruzando puntos de origen (laboratorios) con destino de almacenamiento según la peligrosidad
+                <strong>NOM-052 (CRETIB)</strong>.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Origen (Generación) / Destino (Acopio)</th>
+                        <th>Almacén Inflamables</th>
+                        <th>Almacén Tóxicos</th>
+                        <th>Almacén Corrosivos</th>
+                        <th style="color: #ff7b72; background-color: rgba(255,123,114,0.05);">Total Origen (Fila)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for lab, destinos in matriz.items() %}
+                    <tr>
+                        <td style="text-align:left; font-weight:bold; color:#58a6ff;">{{ lab }}</td>
+                        <td>{{ destinos['Inflamables'] }} kg</td>
+                        <td>{{ destinos['Tóxicos'] }} kg</td>
+                        <td>{{ destinos['Corrosivos'] }} kg</td>
+                        <td style="font-weight:bold; color:#ff7b72; background-color: rgba(255,123,114,0.02);">{{
+                            totales_origen[lab] }} kg</td>
+                    </tr>
+                    {% endfor %}
+                    <tr style="background-color: rgba(88, 166, 255, 0.05); font-weight: bold;">
+                        <td style="color: #58a6ff;">Total Destino (Columna)</td>
+                        <td>{{ totales_destino['Inflamables'] }} kg</td>
+                        <td>{{ totales_destino['Tóxicos'] }} kg</td>
+                        <td>{{ totales_destino['Corrosivos'] }} kg</td>
+                        <td
+                            style="color: #58a6ff; font-size: 1rem; border: 2px solid #58a6ff; box-shadow: 0 0 5px rgba(88,166,255,0.5);">
+                            {{ gran_total }} kg</td>
+                    </tr>
+                </tbody>
+            </table>
+            {% else %}
+            <p style="color:#8b949e; text-align:center;">La Gráfica Origen-Destino se estructurará automáticamente en
+                esta sección una vez realizada la simulación.</p>
+            {% endif %}
+        </div>
+
+    </div>
+    </div>
+</body>
+
+</html>

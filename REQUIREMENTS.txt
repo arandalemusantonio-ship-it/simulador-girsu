@@ -1,0 +1,4 @@
+Flask==3.0.0
+simpy==4.1.1
+firebase-admin==6.5.0
+gunicorn==21.2.0
